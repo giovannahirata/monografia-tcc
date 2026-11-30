@@ -3,7 +3,7 @@
 
 Como parte do eixo de extensão descrito na Introdução, buscou-se comparar o desempenho do modelo desenvolvido com a capacidade humana de identificar domínios maliciosos a partir apenas da observação do nome de domínio, sem qualquer análise de tráfego ou de metadados subjacentes. Esse experimento teve como objetivo validar, empiricamente, a premissa central deste trabalho: a de que a triagem manual de URLs é insuficiente diante da sofisticação de técnicas como o \textit{typosquatting}, justificando a necessidade de um mecanismo automatizado baseado em redes neurais.
 
-\subsection*{Metodologia da Comparação}
+\section{Metodologia da Comparação}
 
 Foi selecionado um conjunto de 200 nomes de domínio \texttt{.br}, composto por 100 domínios legítimos e 100 domínios maliciosos (relacionados a \textit{phishing}, \textit{malware} ou \textit{spam}), listados na íntegra no Apêndice~\ref{ap:formulario}. Esse conjunto foi submetido a três grupos avaliadores distintos, sob as mesmas condições:
 
@@ -15,7 +15,7 @@ Foi selecionado um conjunto de 200 nomes de domínio \texttt{.br}, composto por 
 
 Em todos os casos, o enunciado apresentado foi o mesmo utilizado no formulário (Apêndice~\ref{ap:formulario}): \textit{``Ao navegar pela internet ou pelas suas redes sociais, você acessaria os links listados abaixo para ver o conteúdo?''}, com resposta binária (``Sim'' ou ``Não''). Para viabilizar a comparação direta com as métricas de classificação já empregadas ao longo deste trabalho, a resposta ``Não'' foi tratada como equivalente à classificação de um domínio como malicioso, e a resposta ``Sim'', como equivalente à classificação de um domínio como benigno.
 
-\subsection*{Resultados Obtidos}
+\section{Resultados Obtidos}
 
 A Tabela~\ref{tab:comparacao-publico} resume os resultados obtidos pelos três grupos avaliadores, considerando a acurácia geral e a distribuição de acertos e erros por classe: Falso Negativo (domínio malicioso julgado como ``Sim''), Falso Positivo (domínio benigno julgado como ``Não''), Verdadeiro Positivo (domínio malicioso corretamente julgado como ``Não'') e Verdadeiro Negativo (domínio benigno corretamente julgado como ``Sim'').
 
@@ -38,7 +38,7 @@ Modelo Multiclasse       & 95,00\% (190/200) & 4,00\% (4)   & 6,00\% (6)   & 96,
 }
 \end{table}
 
-\subsection*{Análise dos Resultados}
+\section{Análise dos Resultados}
 
 O resultado mais evidente é a diferença de magnitude entre a acurácia dos avaliadores humanos e a do modelo desenvolvido: enquanto o modelo binário e o modelo multiclasse classificaram corretamente 93\% e 95\% dos 200 domínios, respectivamente, o especialista acertou apenas 36,50\% dos casos, e a média do público externo, 43,00\%. Como o conjunto de teste era balanceado entre domínios legítimos e maliciosos, uma classificação aleatória resultaria, em expectativa, em 50\% de acerto, ou seja, tanto o especialista quanto o público em geral tiveram desempenho pior do que o esperado para uma escolha puramente aleatória. Isso pode indicar que o erro humano observado não decorre apenas de incerteza, mas de um viés sistemático no qual domínios maliciosos com aparência cuidadosamente forjada tendem a inspirar mais confiança do que muitos domínios legítimos, porém pouco conhecidos.
 
